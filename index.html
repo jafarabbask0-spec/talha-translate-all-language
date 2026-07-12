@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TALHA SCRIPTS - Translate All Language</title>
+    
+    <!-- Add to Home Screen / PWA Setup -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="TALHA SCRIPTS">
+    <link rel="apple-touch-icon" href="https://talha-translate-all-language.vercel.app/ttyttttt.png">
+    <link rel="icon" type="image/png" href="https://talha-translate-all-language.vercel.app/ttyttttt.png">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --blue-color: #007bff;
+            --malta-color: #ff8c00; /* Malta / Orange Color */
+            --dark-bg: #111827;
+            --card-bg: #1f2937;
+            --text-color: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border: 2px solid var(--blue-color);
+            margin-top: 20px;
+        }
+
+        /* Header Style with Logo Color Theme */
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .logo-img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--malta-color);
+            box-shadow: 0 0 15px var(--blue-color);
+            background-color: white;
+            padding: 3px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin-top: 10px;
+            background: linear-gradient(45deg, var(--blue-color), var(--malta-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+
+        .telegram-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #24A1DE;
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-size: 14px;
+            margin-top: 8px;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .telegram-btn:hover {
+            opacity: 0.9;
+            box-shadow: 0 0 10px #24A1DE;
+        }
+
+        /* Translator Box */
+        .select-box {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        select {
+            flex: 1;
+            padding: 12px;
+            border-radius: 10px;
+            background: #374151;
+            color: white;
+            border: 1px solid var(--blue-color);
+            font-size: 16px;
+            outline: none;
+        }
+
+        select:focus {
+            border-color: var(--malta-color);
+        }
+
+        .text-area-container {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 140px;
+            padding: 15px;
+            border-radius: 12px;
+            background: #374151;
+            color: white;
+            border: 1px solid #4b5563;
+            font-size: 16px;
+            resize: none;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: var(--blue-color);
+        }
+
+        /* Action Controls (Bolo wala aur sunne wala system) */
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: -5px;
+            margin-bottom: 15px;
+            padding: 0 5px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: var(--malta-color);
+            font-size: 20px;
+            cursor: pointer;
+            transition: 0.2s;
+            padding: 8px;
+            border-radius: 50%;
+        }
+
+        .icon-btn:hover {
+            color: var(--blue-color);
+            background: rgba(255,255,255,0.1);
+        }
+
+        .icon-btn.recording {
+            color: #ef4444;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .translate-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(45deg, var(--blue-color), var(--malta-color));
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .translate-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .output-box {
+            margin-top: 20px;
+            background: #111827;
+            padding: 15px;
+            border-radius: 12px;
+            border-left: 5px solid var(--malta-color);
+            min-height: 80px;
+            white-space: pre-wrap;
+        }
+
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <img class="logo-img" src="https://talha-translate-all-language.vercel.app/ttyttttt.png" alt="TALHA SCRIPTS">
+            <h1>TALHA SCRIPTS</h1>
+            <a href="https://t.me/TALHA_SCRIPTS" target="_blank" class="telegram-btn">
+                <i class="fab fa-telegram-plane"></i> @TALHA_SCRIPTS
+            </a>
+        </div>
+
+        <!-- Language Selection -->
+        <div class="select-box">
+            <select id="srcLang">
+                <option value="auto">Auto Detect</option>
+                <option value="en">English</option>
+                <option value="ur" selected>Urdu</option>
+                <option value="hi">Hindi</option>
+                <option value="ar">Arabic</option>
+                <option value="es">Spanish</option>
+                <option value="fr">French</option>
+            </select>
+            
+            <select id="trgLang">
+                <option value="en" selected>English</option>
+                <option value="ur">Urdu</option>
+                <option value="hi">Hindi</option>
+                <option value="ar">Arabic</option>
+                <option value="es">Spanish</option>
+                <option value="fr">French</option>
+            </select>
+        </div>
+
+        <!-- Input Area -->
+        <div class="text-area-container">
+            <textarea id="inputText" placeholder="Yahan likhein ya mic par click kar ke bolein..."></textarea>
+        </div>
+
+        <!-- Voice & Audio Controls (Bolo aur Suno) -->
+        <div class="controls">
+            <div>
+                <!-- Mic Button (Bolo Wala Feature) -->
+                <button id="micBtn" class="icon-btn" title="Speak / Bolein">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <!-- Listen Input Text Button -->
+                <button id="speakInputBtn" class="icon-btn" title="Listen Input">
+                    <i class="fas fa-volume-up"></i>
+                </button>
+            </div>
+            <div>
+                <span style="font-size: 12px; color: #9ca3af;">Voice Enabled</span>
+            </div>
+        </div>
+
+        <!-- Translate Button -->
+        <button id="translateBtn" class="translate-btn">Translate Now</button>
+
+        <!-- Output Area -->
+        <div class="output-header">
+            <span>Translation Result:</span>
+            <button id="speakOutputBtn" class="icon-btn" title="Listen Result" style="font-size: 16px;">
+                <i class="fas fa-volume-up"></i>
+            </button>
+        </div>
+        <div class="output-box" id="outputText">Aap ka translated text yahan show hoga...</div>
+    </div>
+
+    <script>
+        const inputText = document.getElementById('inputText');
+        const outputText = document.getElementById('outputText');
+        const translateBtn = document.getElementById('translateBtn');
+        const srcLang = document.getElementById('srcLang');
+        const trgLang = document.getElementById('trgLang');
+        const micBtn = document.getElementById('micBtn');
+        const speakInputBtn = document.getElementById('speakInputBtn');
+        const speakOutputBtn = document.getElementById('speakOutputBtn');
+
+        // --- 1. Translation System (Free API) ---
+        async function performTranslation() {
+            const text = inputText.value.trim();
+            if(!text) return;
+
+            outputText.innerText = "Translating...";
+            
+            const source = srcLang.value;
+            const target = trgLang.value;
+
+            try {
+                const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${source}&tl=${target}&dt=t&q=${encodeURIComponent(text)}`;
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                let translatedText = "";
+                data[0].forEach(row => {
+                    if(row[0]) translatedText += row[0];
+                });
+
+                outputText.innerText = translatedText;
+            } catch (error) {
+                outputText.innerText = "Error! Dobara koshish karein.";
+                console.error(error);
+            }
+        }
+
+        translateBtn.addEventListener('click', performTranslation);
+
+        // --- 2. Mic / Bolo Wala System (Speech to Text) ---
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        
+        if (SpeechRecognition) {
+            const recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+
+            micBtn.addEventListener('click', () => {
+                // Input language select ke mutabiq mic ki language set hogi
+                recognition.lang = srcLang.value === 'auto' ? 'ur-PK' : srcLang.value; 
+                
+                if(micBtn.classList.contains('recording')) {
+                    recognition.stop();
+                } else {
+                    recognition.start();
+                }
+            });
+
+            recognition.onstart = () => {
+                micBtn.classList.add('recording');
+                inputText.placeholder = "Main sun raha hoon, bolein...";
+            };
+
+            recognition.onend = () => {
+                micBtn.classList.remove('recording');
+                inputText.placeholder = "Yahan likhein ya mic par click kar ke bolein...";
+            };
+
+            recognition.onresult = (event) => {
+                const speechResult = event.results[0][0].transcript;
+                inputText.value = speechResult;
+                performTranslation(); // Bolne ke baad khud hi translate ho jaye
+            };
+        } else {
+            micBtn.style.display = "none";
+            alert("Aap ka browser voice typing (Speech Recognition) support nahi karta.");
+        }
+
+        // --- 3. Sunne Wala System (Text to Speech) ---
+        function speakText(text, langCode) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel(); // Pehle se chalti awaz band karein
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = langCode;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Aap ka browser Text-to-Speech support nahi karta.");
+            }
+        }
+
+        speakInputBtn.addEventListener('click', () => {
+            speakText(inputText.value, srcLang.value === 'auto' ? 'ur-PK' : srcLang.value);
+        });
+
+        speakOutputBtn.addEventListener('click', () => {
+            speakText(outputText.innerText, trgLang.value);
+        });
+    </script>
+</body>
+</html>
